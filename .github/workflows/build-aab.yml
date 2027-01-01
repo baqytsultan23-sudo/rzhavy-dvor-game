@@ -13,14 +13,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-
-      - uses: android-actions/setup-android@v3
 
       - name: Prepare web assets
         run: |
@@ -38,10 +36,13 @@ jobs:
       - name: Build AAB
         run: |
           cd android
-          ./gradlew bundleRelease || ./gradlew bundleDebug
+          chmod +x gradlew
+          ./gradlew bundleDebug
+          ls -la app/build/outputs/bundle/debug/
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
           name: rzhavy-dvor-aab
           path: android/app/build/outputs/bundle/**/*.aab
+          
